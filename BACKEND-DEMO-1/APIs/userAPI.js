@@ -1,56 +1,10 @@
-import Express from 'express'
-import {hash,compare} from 'bcryptjs'
-import {product, UserModel } from '../Models/UserModel.js'
-import jwt from "jsonwebtoken"
-import cookieParser from "cookie-parser"
-import {verifyToken} from "../middlewares/verifyToken.js"
+import Express from 'express';
+import { hash, compare } from 'bcryptjs';
+import { UserModel } from '../Models/UserModel.js';
+import jwt from "jsonwebtoken";
+import cookieParser from "cookie-parser";
+import { verifyToken } from "../middlewares/verifyToken.js";
 export const userApp = Express.Router();
-export const productApp = Express.Router();
-
-
-
-// Product API Routes
-// 1. post  /  products
-//2. get  / products
-//  3. get /  products/:id
-// 4. put  /  products/:id
-
-productApp.get('/products', async (req,  res) => {
-    const products = await product.find({},{"username":1,"age":1,"-id":0});
-    res.status(200).json({message: "products", payload: products});
-})
-
-productApp.post('/products' , async(req, res) => {let newproduct = req.body;
-    //Create new product Document
-    let newproductDoc = new product(newproduct);
-    //save info
-    await newproductDoc.save();
-
-    res.status(201).json({message: "Product Created", payload: newproductDoc});
-})
-
-
-productApp.get('/products/:id',async (req, res) => {
-
-    //. get ObjectID from url params
-    let objId = req.params.id;
-    //find   product byid
-    let productObj = await product.findById(objId)
-    // send res
-    res.status(200).json({message: "product", payload: productObj})
-})
-
-//Update product
-productApp.put('/products/:id', async (req, res) => {let objId = req.params.id;
-    //get  modified 
-    let modifiedproduct = req.body;
-    // make update
-    let found = await product.findByIdAndUpdate(objId, {$set:{...modifiedproduct}}, {new:true});
-    res.status(200).json({message: "Product Updated", payload : found});
-})
-
-// User API Routes
-
 
 // 1. get/ users 
 //2. post / users (create user)

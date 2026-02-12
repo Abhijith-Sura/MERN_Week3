@@ -3,7 +3,8 @@ import  Express from 'express'
 import mongoose from 'mongoose';
 import { connect } from 'mongoose';
 import cookieParser from "cookie-parser"
-import { userApp, productApp } from './APIs/userAPI.js';
+import { userApp } from './APIs/userAPI.js';
+import { productApp } from './APIs/productAPI.js';
 
 const app= Express();
 app.use( Express.json())
